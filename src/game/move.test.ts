@@ -159,6 +159,53 @@ describe('applyMoveResult', () => {
     expect(fromFirst.player.lapsCompleted).toBe(6)
   })
 
+  it('端駅スタートで direction が既に内向きの場合は反射していないので lap しない', () => {
+    const fromLast = makeState(5, 4, -1, 5)
+    expect(applyMoveResult(fromLast, [3])).toEqual({ lapped: false })
+    expect(fromLast.player.direction).toBe(-1)
+    expect(fromLast.player.lapsCompleted).toBe(5)
+
+    const fromLastMulti = makeState(5, 4, -1, 5)
+    expect(applyMoveResult(fromLastMulti, [3, 2])).toEqual({ lapped: false })
+    expect(fromLastMulti.player.direction).toBe(-1)
+    expect(fromLastMulti.player.lapsCompleted).toBe(5)
+
+    const fromFirst = makeState(5, 0, 1, 5)
+    expect(applyMoveResult(fromFirst, [1])).toEqual({ lapped: false })
+    expect(fromFirst.player.direction).toBe(1)
+    expect(fromFirst.player.lapsCompleted).toBe(5)
+
+    const fromFirstMulti = makeState(5, 0, 1, 5)
+    expect(applyMoveResult(fromFirstMulti, [1, 2])).toEqual({ lapped: false })
+    expect(fromFirstMulti.player.direction).toBe(1)
+    expect(fromFirstMulti.player.lapsCompleted).toBe(5)
+  })
+
+  it('plannedPath と組み合わせ: 端駅スタート内向きは lap なし / 外向き即反射は lap あり', () => {
+    const inwardFromLast = makeState(5, 4, -1, 0)
+    expect(applyMoveResult(inwardFromLast, plannedPath(inwardFromLast, 2))).toEqual({
+      lapped: false,
+    })
+    expect(inwardFromLast.player.tileIndex).toBe(2)
+    expect(inwardFromLast.player.direction).toBe(-1)
+    expect(inwardFromLast.player.lapsCompleted).toBe(0)
+
+    const inwardFromFirst = makeState(5, 0, 1, 0)
+    expect(applyMoveResult(inwardFromFirst, plannedPath(inwardFromFirst, 2))).toEqual({
+      lapped: false,
+    })
+    expect(inwardFromFirst.player.tileIndex).toBe(2)
+    expect(inwardFromFirst.player.direction).toBe(1)
+    expect(inwardFromFirst.player.lapsCompleted).toBe(0)
+
+    const outwardFromFirst = makeState(5, 0, -1, 0)
+    expect(applyMoveResult(outwardFromFirst, plannedPath(outwardFromFirst, 1))).toEqual({
+      lapped: true,
+    })
+    expect(outwardFromFirst.player.tileIndex).toBe(1)
+    expect(outwardFromFirst.player.direction).toBe(1)
+  })
+
   it('端駅に留まる path（長さ 1・同マス）では lap せず direction も保つ', () => {
     const atLast = makeState(5, 4, -1, 2)
     expect(applyMoveResult(atLast, [4])).toEqual({ lapped: false })

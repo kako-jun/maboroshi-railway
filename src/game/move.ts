@@ -23,19 +23,23 @@ export interface MoveResult {
  * lap = 「端駅 (0 か last) を踏んで反射した」回数。
  * 周回ボーナスはこの瞬間にのみ加算する (毎ターン加算ではない)。
  * 端駅スタートで即反射した場合も lap として数える。
+ * 端駅スタートで direction が既に内向きの場合は反射していないので lap しない。
  */
 export function applyMoveResult(state: GameState, path: number[]): MoveResult {
   if (path.length === 0) return { lapped: false }
   const last = state.tiles.length - 1
   const startIdx = state.player.tileIndex
-  let dir: 1 | -1 = state.player.direction
+  const startDir: 1 | -1 = state.player.direction
+  let dir: 1 | -1 = startDir
   let lapped = false
 
   if (path[0] > startIdx) dir = 1
   else if (path[0] < startIdx) dir = -1
 
-  if (startIdx === last && path[0] < startIdx) lapped = true
-  if (startIdx === 0 && path[0] > startIdx) lapped = true
+  // 端駅スタートの lap は「外向きで即反射した場合」のみ。
+  // direction が既に内向きなら反射していないので lap しない。
+  if (startIdx === last && path[0] < startIdx && startDir === 1) lapped = true
+  if (startIdx === 0 && path[0] > startIdx && startDir === -1) lapped = true
 
   for (let i = 0; i + 1 < path.length; i++) {
     if (path[i + 1] < path[i]) {
