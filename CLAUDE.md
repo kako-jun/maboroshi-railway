@@ -54,4 +54,5 @@ npm test         # vitest で純粋関数の境界値テストを実行（src/**
 
 ## CI/CD
 
-未整備（Issue #14: GitHub Actions + Cloudflare Pages デプロイ）。
+CI は整備済み（`.github/workflows/ci.yml`、PR／main への push 時に `npm ci` → `npm test` → `npm run lint` → `npm run build`、Node 22）。
+デプロイは未整備（Issue #14: GitHub Actions + Cloudflare Pages デプロイ）。
