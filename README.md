@@ -45,6 +45,7 @@ npm run dev      # http://localhost:3000
 npm run build    # tsc + vite build → dist/
 npm run preview  # ビルド済みアセットをローカル配信
 npm run lint
+npm test         # vitest で純粋関数の境界値テストを実行（src/**/*.test.ts）
 ```
 
 ## CI/CD
