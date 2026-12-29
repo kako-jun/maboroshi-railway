@@ -50,4 +50,5 @@ npm test         # vitest で純粋関数の境界値テストを実行（src/**
 
 ## CI/CD
 
-GitHub Actions + Cloudflare Pages デプロイは Issue #14 で整備予定。
+GitHub Actions の CI（`.github/workflows/ci.yml`）で、PR／main への push 時に `npm ci` → `npm test` → `npm run lint` → `npm run build` を実行する。
+Cloudflare Pages デプロイは Issue #14 で整備予定。
