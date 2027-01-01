@@ -1,5 +1,10 @@
 # maboroshi-railway（スーパーまぼろし鉄道サニールネッサンス線）
 
+<p>
+  <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-545456d9&format=image&theme=github" alt="Visitors" align="middle"></a>
+  <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-545456d9&format=image" alt="Welcome" align="middle"></a>
+</p>
+
 北陸鉄道・のと鉄道×桃鉄風協力型MMOすごろく。ブラウザで遊べる。
 
 ## ドキュメント
