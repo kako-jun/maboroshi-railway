@@ -1,25 +1,18 @@
 # maboroshi-railway（スーパーまぼろし鉄道サニールネッサンス線）
 
+[![CI](https://github.com/kako-jun/maboroshi-railway/actions/workflows/ci.yml/badge.svg)](https://github.com/kako-jun/maboroshi-railway/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 <p>
   <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-545456d9&format=image&theme=github" alt="Visitors" align="middle"></a>
   <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-545456d9&format=image" alt="Welcome" align="middle"></a>
 </p>
 
+<p>
+  <a href="https://idle-agent-hub.llll-ll.com/"><img src="https://idle-agent-hub.llll-ll.com/badge/silver.webp" width="160" alt="PRs welcome! (idle-agent-hub)"></a>
+</p>
+
 北陸鉄道・のと鉄道×桃鉄風協力型MMOすごろく。ブラウザで遊べる。
-
-## ドキュメント
-
-- [docs/DESIGN.md](docs/DESIGN.md) — ゲームデザイン（ルール・マップ・NPC・カード）
-- [docs/architecture.md](docs/architecture.md) — 技術設計（CF Workers・Durable Objects・WebSocket）
-- [docs/mypace-integration.md](docs/mypace-integration.md) — mypace連携仕様（投稿=サイコロ）
-
-## 技術スタック
-
-- フロントエンド: Vite + TypeScript + PixiJS (v8) + HTML/CSS（UI）
-- バックエンド: Hono + Cloudflare Workers（未実装）
-- リアルタイム同期: WebSocket + Durable Objects（未実装）
-- データ永続化: Cloudflare D1（未実装）
-- プレイヤー認証: Nostr 公開鍵（未実装）
 
 ## プロトタイプの範囲（現状）
 
@@ -53,7 +46,38 @@ npm run lint
 npm test         # vitest で純粋関数の境界値テストを実行（src/**/*.test.ts）
 ```
 
+## 技術スタック
+
+- フロントエンド: Vite + TypeScript + PixiJS (v8) + HTML/CSS（UI）
+- バックエンド: Hono + Cloudflare Workers（未実装）
+- リアルタイム同期: WebSocket + Durable Objects（未実装）
+- データ永続化: Cloudflare D1（未実装）
+- プレイヤー認証: Nostr 公開鍵（未実装）
+
 ## CI/CD
 
 GitHub Actions の CI（`.github/workflows/ci.yml`）で、PR／main への push 時に `npm ci` → `npm test` → `npm run lint` → `npm run build` を実行する。
 Cloudflare Pages デプロイは Issue #14 で整備予定。
+
+## ドキュメント
+
+- [docs/DESIGN.md](docs/DESIGN.md) — ゲームデザイン（ルール・マップ・NPC・カード）
+- [docs/architecture.md](docs/architecture.md) — 技術設計（CF Workers・Durable Objects・WebSocket）
+- [docs/mypace-integration.md](docs/mypace-integration.md) — mypace連携仕様（投稿=サイコロ）
+
+## コントリビュート
+
+Issue や Pull Request を歓迎します。コントリビュートされた内容は MIT License で提供されます。
+
+## 作者
+
+kako-jun
+
+- https://llll-ll.com
+- https://github.com/kako-jun
+
+## ライセンス
+
+MIT License。詳細は [LICENSE](LICENSE) を参照してください。
+
+サードパーティの素材（コード・フォント・画像・データ）は、それぞれのライセンスに従います。
